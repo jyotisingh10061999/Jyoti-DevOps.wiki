@@ -114,17 +114,25 @@ Under Code, replace the existing code with the below Python code and click on de
 
 import boto3
 
-region = 'us-west-1'
+region = "us-east-1"
+instances = ["i-043419e336a4165dd"]
 
-instances = ['i-12345cb6de4f78g9h']
-
-ec2 = boto3.client('ec2', region_name=region)
+ec2 = boto3.client("ec2", region_name=region)
 
 def lambda_handler(event, context):
+    print("Lambda function triggered")
+    print("Event received:", event)
 
-ec2.stop_instances(InstanceIds=instances)
+    response = ec2.stop_instances(
+        InstanceIds=instances
+    )
 
-print('stopped your instances: ' + str(instances))
+    print("Stop request response:", response)
+
+    return {
+        "statusCode": 200,
+        "body": "EC2 stop request submitted"
+    }
  we have successfully deployed the Python code in the Lambda Function.
 
  4. Configure the EventBridge
